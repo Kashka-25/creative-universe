@@ -265,9 +265,19 @@
       "title": "Wandering",
       "category": "Travel & connection",
       "colour": "sky",
-      "status": "Waiting to be published",
+      "status": "In testing",
       "description": "A modern explorer's atlas: a private map of your travels and plans, and an easy way to meet up with friends when you choose.",
       "portfolioDescription": "Wandering is a modern explorer's atlas. It keeps a private map of where you've been, where you dream of going and the journeys you're planning: places, Moments with photos, expeditions, routes that follow the curve of the Earth, and journeys recorded as you walk, ride or drive, even with the screen off. Social Wandering sits alongside it, only when you choose: find friends, share where you are with the people you pick for as long as you pick, and post Stories that end on their own.\n\nPrivacy is enforced on the server, not just hidden in the app, and proven by 400 automated privacy checks. Location sharing keeps only where you are now, never a history. Version 2 is complete and runs as a standalone Android app; it's waiting on its final name and domain before it goes to Google Play.",
+      "changes": [
+        {
+          "date": "2026-12-06",
+          "text": "Wandering now speaks Portuguese (Brazil), Latin American Spanish and Hindi as well as English, following each person's phone or browser language, with a Language choice in Profile. The demo here is translated too."
+        },
+        {
+          "date": "2026-12-05",
+          "text": "Friends can now test Wandering on iPhone as a web app added to the Home Screen, alongside the Android test app. Testers start at kashka-25.github.io/Wandering."
+        }
+      ],
       "action": {
         "kind": "demo",
         "url": "demos/wandering/"
