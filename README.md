@@ -23,10 +23,11 @@ Live site: **https://kashka-25.github.io/creative-universe/** (share this one; e
 | IntoTheLighthouse | https://kashka-25.github.io/IntoTheLighthouse/ | Site, in construction. |
 | My Living YOUlogy | https://kashka-25.github.io/living-youlogy/ | Site. |
 | The Art of Free Flow | https://kashka-25.github.io/the-art-of-free-flow/ | Free video course. |
+| Empatherapy | https://empatherapy.co/ | Site; tagged "Vision in progress". |
 | Chantilly's Tallow | https://chantillytallow.com/ | Client site. |
 | ReFocus Counselling | https://www.refocuscounselling.com/ | Client site. |
 
-Not linked yet: Empatherapy (its "vision in progress" page isn't set), Wachuneed (card only) and Sweet Vital Nectar (resting).
+Not linked yet: Wachuneed (card only) and Sweet Vital Nectar (resting).
 
 ## Run it
 
