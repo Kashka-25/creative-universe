@@ -1,0 +1,30 @@
+{
+  "name": "Wandering demo",
+  "short_name": "Wandering",
+  "description": "A modern explorer’s atlas, with fictional example data.",
+  "id": "/creative-universe/demos/wandering/",
+  "start_url": "/creative-universe/demos/wandering/",
+  "scope": "/creative-universe/demos/wandering/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF7EE",
+  "theme_color": "#1F3A2C",
+  "icons": [
+    {
+      "src": "/creative-universe/demos/wandering/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/creative-universe/demos/wandering/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/creative-universe/demos/wandering/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

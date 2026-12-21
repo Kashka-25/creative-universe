@@ -78,10 +78,12 @@ describe('content pipeline', () => {
       const { msgs, warn } = collect();
       const inPublic = (rel: string) => existsSync(new URL(`../public/${rel}`, import.meta.url));
       const plain = worksFromStarter(pack, warn, inPublic);
+      const withChanges = new Set<string>(pack.sections.flatMap((s: { projects: { title: string; changes?: unknown }[] }) => s.projects.filter((p) => p.changes).map((p) => p.title)));
       expect(msgs).toEqual([]);
       for (const w of plain) {
         expect(w).not.toHaveProperty('realm');
-        expect(w).not.toHaveProperty('changes');
+        // Change notes appear only where the pack itself carries them.
+        if (!withChanges.has(w.title)) expect(w).not.toHaveProperty('changes');
         expect(w.slug).toBe(slugify(w.title));
       }
       // Adding the top-level export markers changes nothing.
