@@ -6,6 +6,29 @@ An artist portfolio introduced by Cassidy's guide, the meditating chimp from the
 
 Built with Vite, React 19, Three.js (React Three Fiber) and a Blender → glTF pipeline.
 
+## Visit and try everything
+
+Live site: **https://kashka-25.github.io/creative-universe/** (share this one; every work has its button there).
+
+| Work | Link | What it is |
+| --- | --- | --- |
+| YOU | https://yourownuniverse.life/ · demo: https://yourownuniverse.life/demo | Web app (PWA), beta. The demo uses example data. |
+| YOUrigin | https://kashka-25.github.io/YOUrigin/ · demo: https://kashka-25.github.io/YOUrigin/?demo | Web app, beta. |
+| CommYOUnity | https://commyounity.app/demo/ | Demo. |
+| Wandering | https://kashka-25.github.io/creative-universe/demos/wandering/ · testers (iPhone and web): https://kashka-25.github.io/Wandering/ | Demo with example data, plus the web app for testers. |
+| FreeTheDream | https://kashka-25.github.io/creative-universe/demos/freethedream/ | Demo with example data. |
+| Kronk | https://kashka-25.github.io/creative-universe/demos/kronk/ | Guided tour with example data. |
+| Kronk Booth | https://kashka-25.github.io/creative-universe/demos/kronk/#5 | Tour step for the Booth. |
+| Atlantean Gardens | https://atlanteangardens.org/living-atlas/ | The Living Atlas. |
+| IntoTheLighthouse | https://kashka-25.github.io/IntoTheLighthouse/ | Site, in construction. |
+| My Living YOUlogy | https://kashka-25.github.io/living-youlogy/ | Site. |
+| The Art of Free Flow | https://kashka-25.github.io/the-art-of-free-flow/ | Free video course. |
+| Empatherapy | https://empatherapy.co/ | Site; tagged "Vision in progress". |
+| Chantilly's Tallow | https://chantillytallow.com/ | Client site. |
+| ReFocus Counselling | https://www.refocuscounselling.com/ | Client site. |
+
+Not linked yet: Wachuneed (card only) and Sweet Vital Nectar (resting).
+
 ## Run it
 
 ```bash

@@ -462,6 +462,10 @@
       "status": "Vision in progress",
       "description": "Discover new pathways to yourself. Seekers meet Alchemists, explore unfamiliar practices, and find a little light.",
       "portfolioDescription": "Empatherapy is a vision in progress: a place to discover new pathways to yourself. Seekers meet Alchemists, explore unfamiliar practices through a gentle discovery tool, and find a little light, with IntoTheLighthouse for when someone simply needs care. The screens below use made-up example profiles; nothing can be booked yet.",
+      "action": {
+        "kind": "visit",
+        "url": "https://empatherapy.co/"
+      },
       "preview": {
         "images": [
           {
