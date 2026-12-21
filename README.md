@@ -10,13 +10,11 @@ Built with Vite, React 19, Three.js (React Three Fiber) and a Blender → glTF p
 
 Live site: **https://kashka-25.github.io/creative-universe/** (share this one; every work has its button there).
 
-Install it like an app (no app store):
+YOU, YOUrigin, CommYOUnity and Wandering can be installed like apps (no app store) from their own links:
 
 - **iPhone or iPad:** open the link in Safari, tap Share, then **Add to Home Screen**.
 - **Android:** open it in Chrome, tap the ⋮ menu, then **Install app** (or **Add to Home screen**).
 - **Computer:** in Chrome or Edge, click the install icon at the right of the address bar.
-
-YOU, YOUrigin, CommYOUnity and Wandering install the same way from their own links.
 
 | Work | Link | What it is |
 | --- | --- | --- |

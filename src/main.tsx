@@ -18,12 +18,17 @@ import { InvitationPoster } from './invitation/InvitationPoster';
 import { introAlreadySeen, introStorageAvailable, markIntroSeen } from './intro/capability';
 import { CloudVeil } from './veil/CloudVeil';
 
-// Installable app: the service worker (public/sw.js) lets the site be added to a home screen
-// or installed on a computer, and open offline. Production only, so development never caches.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('[sw] not registered', e));
-  });
+// The site is a portfolio, not an installable app. A service worker shipped briefly (21 Dec 2026);
+// remove it from any browser that still has it (public/sw.js also removes itself).
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations()
+    // Only this site's own worker: other apps on the same github.io address (YOUrigin, Wandering)
+    // keep theirs.
+    .then((regs) => {
+      const scope = new URL(import.meta.env.BASE_URL, window.location.href).href;
+      regs.filter((r) => r.scope === scope).forEach((r) => { void r.unregister(); });
+    })
+    .catch(() => {});
 }
 
 /**
