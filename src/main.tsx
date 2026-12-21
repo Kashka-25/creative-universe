@@ -18,6 +18,14 @@ import { InvitationPoster } from './invitation/InvitationPoster';
 import { introAlreadySeen, introStorageAvailable, markIntroSeen } from './intro/capability';
 import { CloudVeil } from './veil/CloudVeil';
 
+// Installable app: the service worker (public/sw.js) lets the site be added to a home screen
+// or installed on a computer, and open offline. Production only, so development never caches.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('[sw] not registered', e));
+  });
+}
+
 /**
  * Somewhere a page could not load (its code is missing after a new deploy, or the network
  * dropped): the welcome counts as seen, so a reload never sends the visitor back to it, and
