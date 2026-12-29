@@ -1,4 +1,4 @@
-// Wandering service worker (ADR 0019): static files only, never data.
+// Wandering service worker (ADR 0024): static files only, never data.
 const CACHE = 'wandering-static-v1';
 const BASE = "/creative-universe/demos/wandering";
 const STATIC = [BASE + '/_expo/static/', BASE + '/assets/', BASE + '/icons/'];
