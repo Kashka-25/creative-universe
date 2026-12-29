@@ -33,7 +33,7 @@ What it does:
 
 ## Wandering
 
-`wandering/` is the real Wandering web app with the made-up traveller Rowan Avery's data, refreshed from Kashka-25/Wandering `main` on 6 Dec 2026 (after Wandering#21, translations), built with `DEMO_BASE_URL=/creative-universe/demos/wandering DEMO_OUT_DIR=out npm run demo:web` (copy `apps/mobile/dist-demo/out` here) for **`/creative-universe/demos/wandering/`** (the GitHub Pages project site). When Creative Universe moves to its own domain, rebuild it for that path (the rebuild notes are in Wandering#5) and copy the folder over again.
+`wandering/` is the real Wandering web app with the made-up traveller Rowan Avery's data, refreshed from Kashka-25/Wandering `release/0.5.0` on 29 Dec 2026 (version 0.5.0: immersive maps, Celestial Atlas, passport), built with `DEMO_BASE_URL=/creative-universe/demos/wandering DEMO_OUT_DIR=out npm run demo:web` (copy `apps/mobile/dist-demo/out` here) for **`/creative-universe/demos/wandering/`** (the GitHub Pages project site). When Creative Universe moves to its own domain, rebuild it for that path (the rebuild notes are in Wandering#5) and copy the folder over again.
 
 - There's no backend. A stand-in answers in the browser, with an in-memory database per tab. Reset clears it. Only map tiles load, from tiles.openfreemap.org.
 - It follows the visitor's browser language (English, Portuguese (Brazil), Latin American Spanish or Hindi).
