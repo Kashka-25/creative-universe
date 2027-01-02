@@ -176,8 +176,8 @@
             }
           },
           "action": {
-            "kind": "demo",
-            "url": "demos/wandering/"
+            "kind": "beta",
+            "url": "https://kashka-25.github.io/Wandering/"
           },
           "changes": [
             {

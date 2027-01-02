@@ -29,7 +29,7 @@ export function ActionButton({ work, action, variant }: { work: Work; action?: W
       {...(away ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {longVisit ? `Visit ${work.title}` : actionLabel[action.kind]}
-      {!longVisit && <span className="visually-hidden">{action.kind === 'visit' ? ` ${work.title}` : ` of ${work.title}`}</span>}
+      {!longVisit && <span className="visually-hidden">{action.kind === 'visit' ? ` ${work.title}` : action.kind === 'beta' ? ` for ${work.title}` : ` of ${work.title}`}</span>}
       {away && <> <span aria-hidden>↗</span><span className="visually-hidden"> (opens in a new tab)</span></>}
     </a>
   );

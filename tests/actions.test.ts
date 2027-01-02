@@ -46,6 +46,15 @@ describe('work action button', () => {
     expect(out).toContain('(opens in a new tab)');
   });
 
+  it('a beta action says "Get the beta app" and opens the testers\' page in a new tab', () => {
+    const work = { ...base, action: { kind: 'beta' as const, url: 'https://example.org/beta/' } };
+    const out = html(createElement(ActionButton, { work, action: work.action, variant: 'page' }));
+    expect(out).toContain('Get the beta app');
+    expect(out).toContain('href="https://example.org/beta/"');
+    expect(out).toContain('target="_blank"');
+    expect(out).toContain(' for Fake Work');
+  });
+
   it('the invite line shows only when set, with its mailto link', () => {
     expect(html(createElement(InviteLine, { invite: undefined }))).toBe('');
     const out = html(createElement(InviteLine, { invite: 'mailto:YourOwnUniverse.life@gmail.com' }));

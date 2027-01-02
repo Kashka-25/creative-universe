@@ -56,6 +56,27 @@ export interface PaceState {
   waitOmega: number | null;
 }
 
+// ── the welcome's tempo ────────────────────────────────────
+
+/**
+ * How much quicker than authored his entry and his awakening play (Cassidy, 2 Jan 2027: "slightly
+ * quicker for the entry and for the rest to opening and closing eyes. Only slightly."). The master
+ * clock runs this much faster up to the glow; the transformation and the trip home stay as authored.
+ */
+export const INTRO_TEMPO = 1.15;
+/** Over the last this many authored seconds before the glow, the tempo eases back to 1 (no step in speed). */
+export const TEMPO_EASE_SECONDS = 0.75;
+
+const smooth = (u: number) => { const x = Math.min(1, Math.max(0, u)); return x * x * (3 - 2 * x); };
+
+/** The clock's tempo at master frame `frame`: INTRO_TEMPO before the glow, easing to 1 just before it, then 1. */
+export function introTempo(frame: number, glowFrame: number, fps: number): number {
+  if (!Number.isFinite(frame) || !Number.isFinite(glowFrame) || !(fps > 0)) return 1;
+  const left = (glowFrame - frame) / fps;
+  if (left <= 0) return 1;
+  return 1 + (INTRO_TEMPO - 1) * smooth(left / TEMPO_EASE_SECONDS);
+}
+
 export const freshPace = (): PaceState => ({ pace: 1, velocity: 0, waitOmega: null });
 
 export interface PaceInput {

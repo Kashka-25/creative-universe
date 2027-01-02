@@ -124,6 +124,11 @@ export class ClipPlayer {
     if (this.main && this.names.get(this.main) === name) this.main.timeScale = speed;
     for (const f of this.fades) if (this.names.get(f.action) === name) f.action.timeScale = speed;
   }
+  /** The speed of one-shot layer `name` (its own time per second of update), e.g. his awakening kept in step with the clock. */
+  setLayerSpeed(name: string, speed: number) {
+    if (!Number.isFinite(speed)) return;
+    for (const l of this.layers) if (l.name === name) l.action.timeScale = speed;
+  }
   duration(name: string) { return (this.clips.get(name) ?? this.pending.get(name))?.duration ?? 0; }
   get current() { return this.mainName; }
 

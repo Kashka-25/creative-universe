@@ -28,7 +28,7 @@ export interface ChangeNote { date: string; text: string }
  * A work's one primary action. The url is an http(s) address, or a demo hosted
  * on this site ("demos/<project>/"); both are checked at build time.
  */
-export interface WorkAction { kind: 'visit' | 'demo' | 'vision' | 'tour' | 'idea'; url: string }
+export interface WorkAction { kind: 'visit' | 'demo' | 'vision' | 'tour' | 'idea' | 'beta'; url: string }
 /** Screenshots and an optional short clip. Local files are paths inside public/. */
 export interface Preview {
   /** width and height are filled in at build time for local files. */
@@ -118,6 +118,8 @@ export const actionLabel: Record<WorkAction['kind'], string> = {
   vision: 'See the vision',
   tour: 'Take the tour',
   idea: 'See the idea',
+  /** The real app for testers (Wandering's welcome page: iPhone, Android and computer steps). */
+  beta: 'Get the beta app',
 };
 
 /**
