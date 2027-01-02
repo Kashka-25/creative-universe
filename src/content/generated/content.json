@@ -270,6 +270,10 @@
       "portfolioDescription": "Wandering is a modern explorer's atlas. It keeps a private map of where you've been, where you dream of going and the journeys you're planning: places, Moments with photos, expeditions, routes that follow the curve of the Earth, and journeys recorded as you walk, ride or drive, even with the screen off. Social Wandering sits alongside it, only when you choose: find friends, share where you are with the people you pick for as long as you pick, and post Stories that end on their own.\n\nPrivacy is enforced on the server, not just hidden in the app, and proven by 400 automated privacy checks. Location sharing keeps only where you are now, never a history. Version 2 is complete and runs as a standalone Android app; it's waiting on its final name and domain before it goes to Google Play.",
       "changes": [
         {
+          "date": "2027-01-02",
+          "text": "Wandering 0.5.0 is out for testers on Android, iPhone and the web, and in the demo here. It brings the Celestial Atlas, which shows where your planetary lines fall on Earth, plus full-screen maps, passport stamps and new languages."
+        },
+        {
           "date": "2026-12-06",
           "text": "Wandering now speaks Portuguese (Brazil), Latin American Spanish and Hindi as well as English, following each person's phone or browser language, with a Language choice in Profile. The demo here is translated too."
         },
@@ -284,6 +288,12 @@
       },
       "preview": {
         "images": [
+          {
+            "src": "content/previews/wandering5-celestial-atlas.webp",
+            "alt": "An example Celestial Atlas map (astrocartography): a world map with the Sun, Moon, Venus, Mars and Jupiter lines where each planet was overhead, underfoot, rising or setting at 12:00 UTC on 1 January 2000, with a legend of planets and line styles. Example data only.",
+            "width": 1600,
+            "height": 1000
+          },
           {
             "src": "content/previews/wandering2-atlas.webp",
             "alt": "The Atlas on a phone for the made-up traveller Rowan Avery: a map of Europe and North Africa with ticked, diamond and star place markers, a dashed route, a search box and an \"Add a place\" button.",
