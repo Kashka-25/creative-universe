@@ -44,7 +44,7 @@ import {
 } from './timeline';
 import { JUMP_SECONDS, TAKE_RUNS, type InvitationState } from './invitationMachine';
 import { awakenStart, AWAKEN_RELEASE_SECONDS } from './awaken';
-import { freshPace, HOLD_CLIP, HOLD_FADE_SECONDS, slowsForWait, stepPace } from './pace';
+import { freshPace, HOLD_CLIP, HOLD_FADE_SECONDS, introTempo, slowsForWait, stepPace } from './pace';
 import { CLOUD_DEPTH_ORDER, CLOUD_ORDER, magicCloudDepthLook, magicCloudLook } from './cloudLook';
 import { veil } from '../veil/veil';
 
@@ -570,13 +570,17 @@ function Take(props: InvitationStageProps) {
     // the one clock, at the take's pace: full speed, or slower while the trip home waits
     const room = Number.isFinite(c.waitLimit) ? (c.waitLimit - masterFrame()) / fps : Infinity;
     const holdingAll = waiting && p.earnest.has(HOLD_CLIP) && (!c.cloudStarted || p.cloud.has(HOLD_CLIP));
-    const step = stepPace(c.pace, { waiting, roomSeconds: room, holding: holdingAll, coverLeft }, dt);
+    // up to the glow the clock runs a touch quicker than authored (his entry and awakening, see pace.ts);
+    // nothing waits or is held to the veil before the glow, so the tempo never meets the guard
+    const tempo = timeline ? introTempo(masterFrame(), timeline.markers.glow, fps) : 1;
+    const step = stepPace(c.pace, { waiting, roomSeconds: room, holding: holdingAll, coverLeft }, dt) * tempo;
     c.master += step;
     // the take's clips at that pace, every copy of them (one still fading out under a crossfade
     // keeps in step with the clock, never running on past the beat); his breathing, a hold loop and
     // crossfades run in real time
     const speed = step / dt;
     p.earnest.setSpeed(TAKE_CLIP, speed);
+    p.earnest.setLayerSpeed(AWAKEN, tempo);
     p.earnest.update(dt);
     parts.current?.life.update();
     p.ride.setSpeed(RIDE_CLIP, speed);

@@ -376,3 +376,11 @@ describe('guide contract validation', () => {
     expect(errors.join('\n')).toMatch(/budget/);
   });
 });
+
+describe('Wandering\'s button', () => {
+  it('leads to the real beta app for testers (the public welcome page), not the demo, and never to the app file', () => {
+    const wandering = generated.works.find((w: { slug: string }) => w.slug === 'wandering');
+    expect(wandering.action).toEqual({ kind: 'beta', url: 'https://kashka-25.github.io/Wandering/' });
+    expect(JSON.stringify(generated)).not.toMatch(/supabase\.co\/storage|\.apk/i);
+  });
+});

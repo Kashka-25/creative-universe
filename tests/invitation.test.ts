@@ -14,7 +14,7 @@ import {
 import {
   createHeaderWatch, createQuietWatch, createWaitWatch, HEADER_QUIET_MS, POINTER_RECENT_MS, usingHeader, type HeaderDoc,
 } from '../src/invitation/headerHold';
-import { freshPace, guardStep, slowsForWait, stepPace, WAIT_PACE, type PaceState } from '../src/invitation/pace';
+import { freshPace, guardStep, INTRO_TEMPO, introTempo, slowsForWait, stepPace, TEMPO_EASE_SECONDS, WAIT_PACE, type PaceState } from '../src/invitation/pace';
 import { CLOUD_DEPTH_ORDER, CLOUD_ORDER, magicCloudDepthLook, magicCloudLook } from '../src/invitation/cloudLook';
 import { HEADING_MARKERS, headingWaitAfterJump, JUMP_SECONDS } from '../src/invitation/invitationMachine';
 import { createPausableScheduler } from '../src/intro/machine';
@@ -925,5 +925,40 @@ describe('framing the take', () => {
   it('treats an empty box or one behind the camera as not showing', () => {
     expect(boxShows(new Box3(), camera(1))).toBe(false);
     expect(boxShows(new Box3().setFromCenterAndSize(new Vector3(0, 0, 20), new Vector3(1, 1, 1)), camera(1))).toBe(false);
+  });
+});
+
+describe('the welcome\'s tempo (slightly quicker entry and awakening)', () => {
+  const fps = 60, glow = 787;
+  it('plays the entry and the awakening only slightly quicker than authored', () => {
+    expect(INTRO_TEMPO).toBeGreaterThan(1);
+    expect(INTRO_TEMPO).toBeLessThanOrEqual(1.2);
+    expect(introTempo(0, glow, fps)).toBe(INTRO_TEMPO);
+    expect(introTempo(338, glow, fps)).toBe(INTRO_TEMPO);
+  });
+  it('eases back to the authored speed just before the glow, with no step, and stays there', () => {
+    const easeStart = glow - TEMPO_EASE_SECONDS * fps;
+    expect(introTempo(easeStart, glow, fps)).toBeCloseTo(INTRO_TEMPO, 9);
+    const mid = introTempo((easeStart + glow) / 2, glow, fps);
+    expect(mid).toBeGreaterThan(1);
+    expect(mid).toBeLessThan(INTRO_TEMPO);
+    expect(introTempo(glow - 0.01, glow, fps)).toBeCloseTo(1, 3);
+    for (const f of [glow, 815, 889, 2000]) expect(introTempo(f, glow, fps)).toBe(1);
+    let prev = introTempo(easeStart, glow, fps);
+    for (let f = easeStart; f <= glow; f += 0.5) {
+      const t = introTempo(f, glow, fps);
+      expect(t).toBeLessThanOrEqual(prev + 1e-12);
+      expect(prev - t).toBeLessThan(0.01);
+      prev = t;
+    }
+  });
+  it('is the authored speed for anything it cannot read', () => {
+    expect(introTempo(NaN, glow, fps)).toBe(1);
+    expect(introTempo(0, glow, 0)).toBe(1);
+  });
+  it('is applied to the one clock and to his awakening on the stage', () => {
+    const tsx = readFileSync('src/invitation/InvitationStage.tsx', 'utf8');
+    expect(tsx).toMatch(/introTempo\(masterFrame\(\), timeline\.markers\.glow, fps\)/);
+    expect(tsx).toMatch(/setLayerSpeed\(AWAKEN, tempo\)/);
   });
 });

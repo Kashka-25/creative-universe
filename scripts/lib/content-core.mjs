@@ -100,7 +100,7 @@ export function cleanChanges(changes) {
 }
 
 /** The kinds of primary action a work may offer, and the words its button uses. */
-export const ACTION_KINDS = ['visit', 'demo', 'vision', 'tour', 'idea'];
+export const ACTION_KINDS = ['visit', 'demo', 'vision', 'tour', 'idea', 'beta'];
 
 /** The longest status label a card shows, e.g. "Not yet released". */
 export const STATUS_MAX = 32;
